@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/biome/core", "ultracite/biome/react"],
+  "files": {
+    "includes": [
+      "!node_modules",
+      "!.output",
+      "!.wrangler",
+      "!dist",
+      "!src/routeTree.gen.ts",
+      "!drizzle/migrations"
+    ]
+  },
+  "linter": {
+    "rules": {
+      "style": {
+        "noNestedTernary": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "off"
+      }
+    }
+  }
+}

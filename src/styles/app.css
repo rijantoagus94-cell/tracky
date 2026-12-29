@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans:
+    "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Light theme (Buffer-inspired clean shell + blue-cyan accent) */
+  --bg-shell: #f3f5f8;
+  --surface: #ffffff;
+  --surface-subtle: #f7f8fa;
+  --surface-hover: #eef2f7;
+  --border: #e3e8ef;
+  --border-strong: #cdd5df;
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Brand blue-to-cyan gradient */
+  --brand-start: #1a56f0;
+  --brand-end: #08aeea;
+  --brand-solid: #1a56f0;
+  --brand-solid-hover: #1444cc;
+  --brand-soft: rgba(26, 86, 240, 0.1);
+  --brand-gradient: linear-gradient(135deg, #1a56f0 0%, #08aeea 100%);
+
+  /* Motion tokens (aligned with transitions.dev) */
+  --duration-quick: 150ms;
+  --duration-fast: 220ms;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-card:
+    0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-float:
+    0 16px 40px -12px rgba(15, 23, 42, 0.16),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="dark"] {
+  --bg-shell: #090d16;
+  --surface: #111827;
+  --surface-subtle: #161f33;
+  --surface-hover: #1e293b;
+  --border: #243044;
+  --border-strong: #334155;
+
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --brand-soft: rgba(56, 189, 248, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--text);
+    background-color: var(--bg-shell);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+}
+
+.tracky-gradient-btn {
+  color: #ffffff;
+  background: var(--brand-gradient);
+  box-shadow: 0 4px 14px -4px rgba(26, 86, 240, 0.45);
+  transition:
+    transform var(--duration-quick) var(--ease-smooth),
+    filter var(--duration-quick) var(--ease-smooth),
+    box-shadow var(--duration-quick) var(--ease-smooth);
+}
+
+.tracky-gradient-btn:hover {
+  box-shadow: 0 6px 18px -4px rgba(26, 86, 240, 0.55);
+  filter: brightness(1.05);
+}
+
+.tracky-gradient-btn:active {
+  transform: scale(0.97);
+}
+
+.tracky-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--duration-quick) var(--ease-smooth),
+    box-shadow var(--duration-quick) var(--ease-smooth),
+    transform var(--duration-quick) var(--ease-smooth);
+}
+
+.tracky-card:hover {
+  border-color: var(--border-strong);
+}
+
+.tracky-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text);
+  outline: none;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition:
+    border-color var(--duration-quick) var(--ease-smooth),
+    box-shadow var(--duration-quick) var(--ease-smooth);
+}
+
+.tracky-input:focus {
+  border-color: var(--brand-solid);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.tracky-panel-in {
+  animation: trackyPanelIn var(--duration-fast) var(--ease-smooth);
+}
+
+@keyframes trackyPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tracky-modal-in {
+  animation: trackyModalIn var(--duration-fast) var(--ease-smooth);
+}
+
+@keyframes trackyModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Nice thin scrollbars for kanban columns */
+.tracky-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tracky-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracky-panel-in,
+  .tracky-modal-in,
+  .tracky-gradient-btn,
+  .tracky-card,
+  .tracky-input {
+    transition: none;
+    animation: none;
+  }
+}
