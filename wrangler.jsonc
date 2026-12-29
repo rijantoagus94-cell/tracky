@@ -16,6 +16,6 @@
     }
   ],
   "vars": {
-    "BETTER_AUTH_URL": "https://tracky.workers.dev"
+    "BETTER_AUTH_URL": "https://tracky.exohastport.workers.dev"
   }
 }
