@@ -13,7 +13,7 @@ export default defineConfig({
       BETTER_AUTH_URL: bindings.text("http://localhost:3000"),
       DB: bindings.d1({
         name: "tracky-db",
-        id: "00000000-0000-0000-0000-000000000000",
+        id: "852bbd0c-9ca3-4631-8ced-e0823dc1544a",
       }),
       MEDIA: bindings.r2({
         name: "tracky-media",

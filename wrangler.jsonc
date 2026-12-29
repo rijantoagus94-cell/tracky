@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "tracky-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "852bbd0c-9ca3-4631-8ced-e0823dc1544a",
       "migrations_dir": "drizzle/migrations"
     }
   ],
