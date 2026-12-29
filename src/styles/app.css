@@ -15,12 +15,18 @@
   --text-secondary: #3f3f46;
   --text-muted: #71717a;
 
-  /* Brand blue-to-cyan gradient */
+  /* Accent primitives sampled from reference button */
+  --blue-500: #3072e3;
+  --blue-600: #2762cc;
+  --blue-700: #2153b0;
+
+  /* Brand semantic tokens (WCAG AA 4.52:1 vs #ffffff) */
   --brand-start: #1a56f0;
   --brand-end: #08aeea;
-  --brand-solid: #1a56f0;
-  --brand-solid-hover: #1444cc;
-  --brand-soft: rgba(26, 86, 240, 0.09);
+  --brand-solid: var(--blue-500);
+  --brand-solid-hover: var(--blue-600);
+  --brand-solid-active: var(--blue-700);
+  --brand-soft: rgba(48, 114, 227, 0.1);
   --brand-gradient: linear-gradient(135deg, #1a56f0 0%, #08aeea 100%);
 
   /* better-ui exact shadow rings & image outlines */
@@ -100,27 +106,32 @@ html[data-theme="dark"] {
 }
 
 .tracky-gradient-btn {
-  background: var(--brand-gradient);
+  background-color: var(--brand-solid);
   color: #ffffff;
-  border: 1px solid oklch(0 0 0 / 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.14);
   box-shadow:
-    0 1px 2px rgba(26, 86, 240, 0.2),
-    0 4px 12px -4px rgba(26, 86, 240, 0.42);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    0 1px 2px rgba(15, 23, 42, 0.16),
+    0 4px 12px -4px rgba(48, 114, 227, 0.42);
   transition: transform var(--duration-quick) var(--ease-smooth),
-    filter var(--duration-quick) var(--ease-smooth),
+    background-color var(--duration-quick) var(--ease-smooth),
     box-shadow var(--duration-quick) var(--ease-smooth);
 }
 
 @media (hover: hover) {
   .tracky-gradient-btn:hover {
-    filter: brightness(1.05);
+    background-color: var(--brand-solid-hover);
     box-shadow:
-      0 2px 4px rgba(26, 86, 240, 0.25),
-      0 6px 18px -4px rgba(26, 86, 240, 0.52);
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 2px 4px rgba(15, 23, 42, 0.18),
+      0 6px 16px -4px rgba(48, 114, 227, 0.48);
   }
 }
 
 .tracky-gradient-btn:active {
+  background-color: var(--brand-solid-active);
   transform: scale(0.97);
 }
 
