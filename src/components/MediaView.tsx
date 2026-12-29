@@ -144,7 +144,7 @@ export function MediaView({
                 ) : (
                   <img
                     alt={asset.filename}
-                    className="h-full w-full object-cover"
+                    className="tracky-img h-full w-full object-cover"
                     src={asset.previewUrl ?? `/api/media/${asset.id}`}
                   />
                 )}

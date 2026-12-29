@@ -372,7 +372,7 @@ export function HomeView({
                 {idea.coverUrl && (
                   <img
                     alt={idea.title}
-                    className="h-24 w-full object-cover"
+                    className="tracky-img h-24 w-full object-cover"
                     src={idea.coverUrl}
                   />
                 )}

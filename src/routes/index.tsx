@@ -663,8 +663,8 @@ function TrackyApp() {
           </button>
         </div>
 
-        {/* Rounded white main workspace card (Buffer layout) */}
-        <main className="flex-1 overflow-x-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)] sm:p-7">
+        {/* Rounded white main workspace card (shadcn/ui layered border-shadow) */}
+        <main className="tracky-card flex-1 overflow-x-hidden rounded-2xl p-5 sm:p-7">
           {activeTab === "home" && (
             <HomeView
               data={data}

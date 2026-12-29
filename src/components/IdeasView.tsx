@@ -237,7 +237,7 @@ export function IdeasView({
                           {idea.coverUrl && (
                             <img
                               alt={idea.title}
-                              className="h-32 w-full object-cover"
+                              className="tracky-img h-32 w-full object-cover"
                               src={idea.coverUrl}
                             />
                           )}
@@ -382,7 +382,7 @@ export function IdeasView({
                   {idea.coverUrl ? (
                     <img
                       alt={idea.title}
-                      className="h-40 w-full object-cover"
+                      className="tracky-img h-40 w-full object-cover"
                       src={idea.coverUrl}
                     />
                   ) : (
