@@ -282,9 +282,26 @@ export function ContentView({
         <div className="tracky-card overflow-hidden rounded-2xl">
           <div className="divide-y divide-[var(--border)]">
             {filtered.length === 0 ? (
-              <p className="py-10 text-center text-sm text-[var(--text-muted)]">
-                No content items match these filters.
-              </p>
+              <div className="px-4 py-10 text-center">
+                <p className="text-sm font-semibold text-[var(--text)]">
+                  No posts match these filters
+                </p>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  Clear your channel or pillar filter to view the full queue.
+                </p>
+                {(channelFilter !== "all" || pillarFilter !== "all") && (
+                  <button
+                    className="mt-3 cursor-pointer rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)]"
+                    onClick={() => {
+                      onSetChannelFilter("all");
+                      setPillarFilter("all");
+                    }}
+                    type="button"
+                  >
+                    Clear filters
+                  </button>
+                )}
+              </div>
             ) : (
               filtered.map((item) => {
                 const status = getStatusMeta(item.status);

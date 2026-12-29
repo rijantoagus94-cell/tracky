@@ -38,7 +38,10 @@ export function AuthScreen({ onSuccess }: AuthScreenProps) {
       if (mode === "signin") {
         const res = await authClient.signIn.email({ email, password });
         if (res.error) {
-          setError(res.error.message || "Invalid email or password.");
+          setError(
+            res.error.message ||
+              "Email or password is incorrect. Check both fields and try again."
+          );
           return;
         }
       } else {
@@ -48,13 +51,16 @@ export function AuthScreen({ onSuccess }: AuthScreenProps) {
           name: name.trim() || email.split("@")[0] || "Creator",
         });
         if (res.error) {
-          setError(res.error.message || "Could not create account.");
+          setError(
+            res.error.message ||
+              "Unable to create account. Check your email and try again."
+          );
           return;
         }
       }
       await onSuccess();
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("Unable to sign in. Check your connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -66,12 +72,14 @@ export function AuthScreen({ onSuccess }: AuthScreenProps) {
     try {
       const res = await fetch("/api/demo", { method: "POST" });
       if (!res.ok) {
-        setError("Could not launch Demo Workspace.");
+        setError("Unable to open Demo Workspace. Try again in a moment.");
         return;
       }
       await onSuccess();
     } catch {
-      setError("Network error while launching Demo Workspace.");
+      setError(
+        "Unable to reach the server. Check your connection and try again."
+      );
     } finally {
       setDemoBusy(false);
     }
@@ -249,11 +257,16 @@ export function AuthScreen({ onSuccess }: AuthScreenProps) {
                     id="auth-password"
                     minLength={8}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Minimum 8 characters"
+                    placeholder="••••••••"
                     required
                     type="password"
                     value={password}
                   />
+                  {mode === "signup" && (
+                    <p className="text-start text-xs text-[var(--text-muted)]">
+                      Use at least 8 characters.
+                    </p>
+                  )}
                 </div>
 
                 {error && (

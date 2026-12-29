@@ -127,7 +127,9 @@ function TrackyApp() {
     navigator.clipboard
       .writeText(text)
       .then(() => showToast("Copied to clipboard"))
-      .catch(() => showToast("Could not copy automatically"));
+      .catch(() =>
+        showToast("Unable to copy. Select the text and copy it manually.")
+      );
   }
 
   if (loading) {
@@ -586,7 +588,9 @@ function TrackyApp() {
           </div>
           <div className="flex items-center gap-1">
             <button
-              aria-label="Toggle theme"
+              aria-label={
+                darkMode ? "Switch to light mode" : "Switch to dark mode"
+              }
               className="cursor-pointer rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
               onClick={toggleTheme}
               type="button"
@@ -628,7 +632,7 @@ function TrackyApp() {
             {sidebarContent}
           </aside>
           <button
-            aria-label="Close overlay"
+            aria-label="Close navigation menu"
             className="flex-1"
             onClick={() => setMobileMenuOpen(false)}
             type="button"

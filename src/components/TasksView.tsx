@@ -206,9 +206,25 @@ export function TasksView({
       {/* Task list */}
       <div className="tracky-card divide-y divide-[var(--border)] overflow-hidden rounded-2xl">
         {filtered.length === 0 ? (
-          <p className="py-10 text-center text-sm text-[var(--text-muted)]">
-            No tasks in this view.
-          </p>
+          <div className="px-4 py-10 text-center">
+            <p className="text-sm font-semibold text-[var(--text)]">
+              {filter === "all" ? "No tasks yet" : "No tasks match this filter"}
+            </p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
+              {filter === "all"
+                ? "Add a task above to track standalone work or link it to a post."
+                : "Switch back to All to see every task in this workspace."}
+            </p>
+            {filter !== "all" && (
+              <button
+                className="mt-3 cursor-pointer rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)]"
+                onClick={() => setFilter("all")}
+                type="button"
+              >
+                Clear filter
+              </button>
+            )}
+          </div>
         ) : (
           filtered.map((task) => {
             const pStyle =

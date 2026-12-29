@@ -115,7 +115,7 @@ export function IdeaModal({
               className="tracky-input"
               id="idea-title"
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Give your idea a clear title"
+              placeholder="e.g. 5-slide carousel: Weekly batching"
               required
               value={title}
             />
@@ -469,7 +469,7 @@ export function ContentModal({
               className="tracky-input"
               id="ci-title"
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Internal post title"
+              placeholder="e.g. Q1 template library announcement"
               required
               value={title}
             />
