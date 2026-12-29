@@ -33,16 +33,42 @@ export const Route = createFileRoute("/api/media/$id")({
         if (!allowed) {
           return new Response("Forbidden", { status: 403 });
         }
-        const object = await typedEnv.MEDIA.get(asset.r2Key);
-        if (!object) {
-          return new Response("Object not found", { status: 404 });
+        if (asset.previewUrl?.startsWith("data:")) {
+          const commaIndex = asset.previewUrl.indexOf(",");
+          const payload = asset.previewUrl.slice(commaIndex + 1);
+          const meta = asset.previewUrl.slice(5, commaIndex);
+          if (meta.endsWith(";base64")) {
+            const binary = atob(payload);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i += 1) {
+              bytes[i] = binary.charCodeAt(i);
+            }
+            return new Response(bytes, {
+              headers: {
+                "Content-Type": asset.mimeType,
+                "Cache-Control": "private, max-age=3600",
+              },
+            });
+          }
+          return new Response(decodeURIComponent(payload), {
+            headers: {
+              "Content-Type": asset.mimeType,
+              "Cache-Control": "private, max-age=3600",
+            },
+          });
         }
-        return new Response(object.body, {
-          headers: {
-            "Content-Type": asset.mimeType,
-            "Cache-Control": "private, max-age=3600",
-          },
-        });
+        if (typedEnv.MEDIA) {
+          const object = await typedEnv.MEDIA.get(asset.r2Key);
+          if (object) {
+            return new Response(object.body, {
+              headers: {
+                "Content-Type": asset.mimeType,
+                "Cache-Control": "private, max-age=3600",
+              },
+            });
+          }
+        }
+        return new Response("Object not found", { status: 404 });
       },
     },
   },

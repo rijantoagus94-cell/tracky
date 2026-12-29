@@ -10,13 +10,10 @@ export default defineConfig({
       enabled: true,
     },
     env: {
-      BETTER_AUTH_URL: bindings.text("http://localhost:3000"),
+      BETTER_AUTH_URL: bindings.text("https://tracky.workers.dev"),
       DB: bindings.d1({
         name: "tracky-db",
         id: "852bbd0c-9ca3-4631-8ced-e0823dc1544a",
-      }),
-      MEDIA: bindings.r2({
-        name: "tracky-media",
       }),
     },
   },

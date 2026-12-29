@@ -51,7 +51,8 @@ export function MediaView({
             Media Library
           </h1>
           <p className="text-sm text-[var(--text-muted)]">
-            Stored in Cloudflare R2 (PNG, JPG, WebP, GIF, SVG, MP4 up to 25 MB).
+            Stored in Cloudflare D1 free tier (PNG, JPG, WebP, GIF, SVG up to 2
+            MB).
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -63,7 +64,7 @@ export function MediaView({
             value={tags}
           />
           <input
-            accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,video/mp4"
+            accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
             className="hidden"
             onChange={handleFileChange}
             ref={inputRef}

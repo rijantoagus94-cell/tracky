@@ -18,9 +18,18 @@ const ALLOWED_MIME = new Set([
   "image/webp",
   "image/gif",
   "image/svg+xml",
-  "video/mp4",
 ]);
-const MAX_BYTES = 25 * 1024 * 1024;
+const MAX_BYTES = 2 * 1024 * 1024;
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
 
 export const Route = createFileRoute("/api/media")({
   server: {
@@ -36,7 +45,7 @@ export const Route = createFileRoute("/api/media")({
         const tagsRaw = String(formData.get("tags") ?? "");
         const file = formData.get("file");
 
-        if (!(workspaceId && file instanceof File)) {
+        if (!workspaceId || !(file instanceof File)) {
           return jsonResponse({ error: "Missing workspaceId or file" }, 400);
         }
         const allowed = await assertWorkspaceAccess(
@@ -51,23 +60,23 @@ export const Route = createFileRoute("/api/media")({
           return jsonResponse(
             {
               error:
-                "Unsupported file type. Allowed: PNG, JPG, WebP, GIF, SVG, MP4.",
+                "Unsupported file type. Allowed: PNG, JPG, WebP, GIF, SVG.",
             },
             400
           );
         }
         if (file.size > MAX_BYTES) {
-          return jsonResponse({ error: "File exceeds 25 MB limit." }, 400);
+          return jsonResponse(
+            { error: "File exceeds 2 MB limit (free D1 storage tier)." },
+            400
+          );
         }
 
         const id = uid("med");
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/gu, "_");
-        const r2Key = `${workspaceId}/${id}-${safeName}`;
+        const storageKey = `d1/${workspaceId}/${id}-${safeName}`;
         const bytes = await file.arrayBuffer();
-
-        await typedEnv.MEDIA.put(r2Key, bytes, {
-          httpMetadata: { contentType: file.type },
-        });
+        const previewUrl = `data:${file.type};base64,${arrayBufferToBase64(bytes)}`;
 
         const tags = tagsRaw
           .split(",")
@@ -78,16 +87,16 @@ export const Route = createFileRoute("/api/media")({
         await db.insert(schema.mediaAssets).values({
           id,
           workspaceId,
-          r2Key,
+          r2Key: storageKey,
           filename: file.name,
           mimeType: file.type,
           sizeBytes: file.size,
           tagsJson: JSON.stringify(tags),
-          previewUrl: null,
+          previewUrl,
           createdAt: new Date().toISOString(),
         });
 
-        return jsonResponse({ id, previewUrl: `/api/media/${id}` }, 201);
+        return jsonResponse({ id, previewUrl }, 201);
       },
       DELETE: async ({ request }) => {
         const typedEnv = env as unknown as TrackyEnv;
@@ -110,18 +119,7 @@ export const Route = createFileRoute("/api/media")({
           return jsonResponse({ error: "Forbidden" }, 403);
         }
         const db = getDb(typedEnv.DB);
-        const rows = await db
-          .select()
-          .from(schema.mediaAssets)
-          .where(eq(schema.mediaAssets.id, id))
-          .limit(1);
-
-        if (rows[0]?.r2Key && !rows[0].r2Key.startsWith("demo/")) {
-          await typedEnv.MEDIA.delete(rows[0].r2Key).catch(() => undefined);
-        }
-        await db
-          .delete(schema.mediaAssets)
-          .where(eq(schema.mediaAssets.id, id));
+        await db.delete(schema.mediaAssets).where(eq(schema.mediaAssets.id, id));
         return jsonResponse({ ok: true });
       },
     },

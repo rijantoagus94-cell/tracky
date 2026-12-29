@@ -15,13 +15,7 @@
       "migrations_dir": "drizzle/migrations"
     }
   ],
-  "r2_buckets": [
-    {
-      "binding": "MEDIA",
-      "bucket_name": "tracky-media"
-    }
-  ],
   "vars": {
-    "BETTER_AUTH_URL": "http://localhost:3000"
+    "BETTER_AUTH_URL": "https://tracky.workers.dev"
   }
 }

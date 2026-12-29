@@ -384,7 +384,7 @@ function TrackyApp() {
       return;
     }
     await refresh();
-    showToast("Asset uploaded to R2");
+    showToast("Asset uploaded");
   }
 
   async function deleteMedia(id: string) {
